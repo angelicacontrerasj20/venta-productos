@@ -1,0 +1,210 @@
+/* Botón de eliminar en el card */
+.btn-eliminar-card {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #e74c3c;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.btn-eliminar-card:hover {
+  background: #c0392b;
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-eliminar-card:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Modal de confirmación */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-confirmacion {
+  background: white;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.confirmacion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 2px solid #e1e1e1;
+  background: #fff5f5;
+}
+
+.confirmacion-header h3 {
+  margin: 0;
+  color: #e74c3c;
+  font-size: 20px;
+}
+
+.btn-cerrar {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #7f8c8d;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s;
+}
+
+.btn-cerrar:hover {
+  color: #e74c3c;
+}
+
+.confirmacion-body {
+  padding: 25px;
+}
+
+.confirmacion-body > p {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.producto-info {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #e74c3c;
+  margin: 15px 0;
+}
+
+.producto-info strong {
+  display: block;
+  color: #2c3e50;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.producto-info p {
+  margin: 0;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.advertencia {
+  color: #e74c3c;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.mensaje-error {
+  background-color: #fee;
+  color: #c33;
+  padding: 12px;
+  border-radius: 5px;
+  border-left: 4px solid #c33;
+  font-size: 14px;
+  margin: 0 25px 15px 25px;
+}
+
+.confirmacion-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 20px 25px;
+  border-top: 2px solid #e1e1e1;
+  background: #f8f9fa;
+}
+
+.btn-cancelar,
+.btn-eliminar-confirmar {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-cancelar {
+  background: #95a5a6;
+  color: white;
+}
+
+.btn-cancelar:hover {
+  background: #7f8c8d;
+}
+
+.btn-eliminar-confirmar {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-eliminar-confirmar:hover {
+  background: #c0392b;
+}
+
+.btn-cancelar:disabled,
+.btn-eliminar-confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-confirmacion {
+    max-width: 100%;
+  }
+
+  .confirmacion-footer {
+    flex-direction: column;
+  }
+
+  .btn-cancelar,
+  .btn-eliminar-confirmar {
+    width: 100%;
+  }
+}
